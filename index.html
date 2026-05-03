@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-POP: The Global Phenomenon</title>
+    <meta name="description" content="Discover the world of K-POP, its top artists, and its global impact based on Wikipedia insights.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ff6b00',
+                        secondary: '#ffcc33',
+                        accent: '#ff0055',
+                        dark: '#f8f9fa',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'glow': 'glow 8s infinite alternate',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        glow: {
+                            '0%': { transform: 'scale(1) translate(0, 0)', opacity: '0.3' },
+                            '100%': { transform: 'scale(1.2) translate(20px, 20px)', opacity: '0.6' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+            }
+            .glass {
+                @apply bg-white/40 backdrop-blur-2xl border border-white/60 shadow-xl shadow-orange-500/5;
+            }
+            .glass-hover {
+                @apply hover:bg-white/60 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b00;
+            border-radius: 10px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#f8f9fa] text-slate-800 selection:bg-orange-500/20">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg" alt="South Korea Flag" class="w-8 h-auto rounded-sm shadow-sm">
+                <a href="#" class="text-2xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">K-POP INSIGHT</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold text-slate-600">
+                <a href="#about" class="hover:text-orange-600 transition-colors">소개</a>
+                <a href="#evolution" class="hover:text-orange-600 transition-colors">역사</a>
+                <a href="#artists" class="hover:text-orange-600 transition-colors">아티스트</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Hero Background -->
+        <img src="hero_sunset.png" alt="K-POP Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 saturate-150">
+        <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-[#f8f9fa]"></div>
+        
+        <!-- Colorful Orbs for Glass Reflection -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-400/20 rounded-full blur-[100px] animate-glow"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[120px] animate-glow" style="animation-delay: 3s;"></div>
+
+        <div class="relative z-10 text-center px-6 animate-fade-in-up">
+            <h1 class="text-7xl md:text-9xl font-extrabold tracking-tighter leading-none mb-8">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-orange-500 to-yellow-500 text-glow">
+                    K-POP
+                </span>
+                <span class="text-4xl md:text-6xl font-black tracking-widest text-slate-900/10 uppercase italic">Experience</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto mb-10 font-medium leading-relaxed">
+                밝게 빛나는 무대 위, <br class="hidden md:block"> 전 세계의 마음을 움직이는 가장 찬란한 순간들.
+            </p>
+            <a href="#about" class="inline-flex items-center px-10 py-4 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-full transition-all duration-300 shadow-2xl shadow-orange-500/30 hover:-translate-y-1">
+                시작하기
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-24 space-y-40">
+        
+        <!-- About Section: K-POP의 정의와 특징 -->
+        <section id="about" class="reveal">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 uppercase tracking-tight">K-POP의 본질과 특징</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">위키피디아의 학술적 정의를 바탕으로, 단순한 장르를 넘어선 K-POP의 매커니즘을 분석합니다.</p>
+                <div class="w-20 h-1.5 bg-orange-500 mx-auto rounded-full mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass glass-hover p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mb-6 text-orange-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.691.387a2 2 0 01-1.597.105l-2.388-.955a2 2 0 01-1.014-1.121l-.666-2.662a2 2 0 01.122-1.391l1.104-2.208a2 2 0 011.022-.547l2.387-.477a6 6 0 003.86-.517l.691-.387a2 2 0 011.597-.105l2.388.955a2 2 0 011.014 1.121l.666 2.662a2 2 0 01-.122 1.391l-1.104 2.208z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">전문 매니지먼트</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">대형 기획사가 주도하는 체계적인 연습생(Trainee) 시스템을 통해 노래, 춤, 외국어 역량을 갖춘 아티스트를 육성합니다.</p>
+                </div>
+                <div class="glass glass-hover p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 text-accent">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">화려한 퍼포먼스</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">고도의 훈련을 통한 '칼군무'와 시각적 예술성이 결합된 무대 연출, 고품질 뮤직비디오가 하나의 패키지로 소비됩니다.</p>
+                </div>
+                <div class="glass glass-hover p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center mb-6 text-yellow-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">글로벌 지향성</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">서구 팝 트렌드 수용, 해외 프로듀서와의 협업, 적극적인 영어 가사 사용을 통해 전 세계 시장을 공략합니다.</p>
+                </div>
+                <div class="glass glass-hover p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 013 12c0-5.523 4.477-10 10-10s10 4.477 10 10a10.003 10.003 0 01-6.73 9.397m-4.27 0A10.003 10.003 0 0112 12c0-3.314 2.686-6 6-6s6 2.686 6 6a10.003 10.003 0 01-6.73 9.397m-4.27 0A10.003 10.003 0 0112 12"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">융합적 장르</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">힙합, R&B, 록, 일렉트로닉 등 서구의 장르에 한국 특유의 멜로디와 감성이 결합된 독창적 형태를 띱니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section: K-POP의 진화 -->
+        <section id="evolution" class="reveal">
+            <div class="glass rounded-[3rem] p-12 md:p-20 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-orange-600/20 rounded-full blur-[80px]"></div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight tracking-tighter">THE GENERATIONS OF K-POP</h2>
+                        <p class="text-slate-600 text-lg max-w-3xl mx-auto">1990년대 초 서태지와 아이들을 기점으로 시작된 K-POP의 역사적인 세대 구분을 확인하세요.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="glass p-6 rounded-3xl group hover:bg-white/60 transition-all duration-300 border-orange-500/20">
+                            <span class="block text-orange-600 font-bold mb-2">1세대 (90's)</span>
+                            <h4 class="font-bold text-slate-800 mb-2">아이돌 시스템 탄생</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">H.O.T, 젝스키스, S.E.S, 핑클 등 10대 위주의 강력한 팬덤 문화가 시작된 시기입니다.</p>
+                        </div>
+                        <div class="glass p-6 rounded-3xl group hover:bg-white/60 transition-all duration-300 border-orange-500/20">
+                            <span class="block text-orange-600 font-bold mb-2">2세대 (2000's)</span>
+                            <h4 class="font-bold text-slate-800 mb-2">아시아를 석권하다</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">동방신기, 빅뱅, 소녀시대 등이 아시아 시장을 본격적으로 공략하며 '한류'를 주도했습니다.</p>
+                        </div>
+                        <div class="glass p-6 rounded-3xl group hover:bg-white/60 transition-all duration-300 border-orange-500/20 shadow-lg shadow-orange-500/10 scale-105 bg-white/60 border-orange-500/50">
+                            <span class="block text-orange-600 font-bold mb-2">3세대 (2010's)</span>
+                            <h4 class="font-bold text-slate-800 mb-2">글로벌 주류 등극</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">BTS, 블랙핑크, EXO 등이 SNS와 유튜브를 통해 빌보드 메인 차트를 점령한 황금기입니다.</p>
+                        </div>
+                        <div class="glass p-6 rounded-3xl group hover:bg-white/60 transition-all duration-300 border-orange-500/20">
+                            <span class="block text-orange-600 font-bold mb-2">4세대 (2020's)</span>
+                            <h4 class="font-bold text-slate-800 mb-2">세계관과 디지털</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">스트레이 키즈, 에스파, 아이브 등 독창적인 세계관과 글로벌 동시 데뷔가 보편화되었습니다.</p>
+                        </div>
+                        <div class="glass p-6 rounded-3xl group hover:bg-white/60 transition-all duration-300 border-orange-500/20">
+                            <span class="block text-orange-600 font-bold mb-2">5세대 (Present)</span>
+                            <h4 class="font-bold text-slate-800 mb-2">경계 없는 무한 경쟁</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">현지화 전략 아이돌과 AI 기술이 결합된 아티스트들이 새로운 물결을 일으키고 있습니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 flex flex-col md:flex-row justify-center items-center gap-12 pt-12 border-t border-slate-200/50">
+                        <div class="text-center">
+                            <span class="block text-4xl font-black text-orange-600 mb-1">30+</span>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Years of Innovation</span>
+                        </div>
+                        <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+                        <div class="text-center">
+                            <span class="block text-4xl font-black text-orange-600 mb-1">Top 1</span>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Soft Power Index</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Artists Section -->
+        <section id="artists" class="reveal">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight uppercase">Global Icons</h2>
+                <div class="w-20 h-1.5 bg-orange-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- BTS Card -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass aspect-[4/5] flex items-end p-8">
+                    <div class="absolute inset-0 bg-gradient-to-t from-orange-500/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 text-glow">
+                        <span class="text-orange-600 font-bold tracking-widest text-sm mb-2 block uppercase">Legendary Group</span>
+                        <h3 class="text-4xl font-extrabold mb-3 group-hover:translate-x-2 group-hover:text-white transition-all duration-500">BTS</h3>
+                        <p class="text-slate-600 group-hover:text-white transition-colors duration-500">빌보드 200 및 핫 100 1위를 기록하며 한국 대중음악의 전성기를 이끈 21세기 비틀즈입니다.</p>
+                    </div>
+                </div>
+                <!-- BLACKPINK Card -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass aspect-[4/5] flex items-end p-8">
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 text-glow">
+                        <span class="text-accent font-bold tracking-widest text-sm mb-2 block uppercase">Global Fashionistas</span>
+                        <h3 class="text-4xl font-extrabold mb-3 group-hover:translate-x-2 group-hover:text-white transition-all duration-500">BLACKPINK</h3>
+                        <p class="text-slate-600 group-hover:text-white transition-colors duration-500">전 세계 유튜브 조회수 1위와 코첼라 헤드라이너 등 강력한 파급력을 가진 아이콘입니다.</p>
+                    </div>
+                </div>
+                <!-- NewJeans Card -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass aspect-[4/5] flex items-end p-8">
+                    <div class="absolute inset-0 bg-gradient-to-t from-yellow-500/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 text-glow">
+                        <span class="text-yellow-600 font-bold tracking-widest text-sm mb-2 block uppercase">The New Wave</span>
+                        <h3 class="text-4xl font-extrabold mb-3 group-hover:translate-x-2 group-hover:text-white transition-all duration-500">NewJeans</h3>
+                        <p class="text-slate-600 group-hover:text-white transition-colors duration-500">Y2K 감성과 독창적인 비주얼 전략으로 4세대 K-POP의 새로운 기준을 제시했습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-slate-100 text-center text-slate-400">
+        <div class="mb-8 flex justify-center space-x-6">
+            <a href="#" class="hover:text-orange-600 transition-colors">Instagram</a>
+            <a href="#" class="hover:text-orange-600 transition-colors">Twitter</a>
+            <a href="#" class="hover:text-orange-600 transition-colors">YouTube</a>
+        </div>
+        <p>&copy; 2024 K-POP Insight. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
